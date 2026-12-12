@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">SMS Receiver</string>
+    <string name="redmi_banner_title">Redmi / MIUI Anti-Kill Setup</string>
+    <string name="redmi_banner_desc">MIUI stops background apps after ~15 min unless Autostart is ON, Battery Saver is set to No restrictions, and the app is locked in Recents.</string>
+    <string name="redmi_btn_autostart">Autostart</string>
+    <string name="redmi_btn_battery">No Restrictions</string>
+    <string name="redmi_btn_done">Done</string>
+    <string name="settings_watchdog_title">10-Min Watchdog Recovery</string>
+    <string name="settings_watchdog_desc">Auto-checks every 10 minutes and revives the service if closed by MIUI or Android 15 limits.</string>
+    <string name="settings_oem_tip">Tip: On Redmi/MIUI, turn ON Autostart, choose Battery Saver → No restrictions, and lock SMS Receiver in Recents (Padlock icon).</string>
+</resources>

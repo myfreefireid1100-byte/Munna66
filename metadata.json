@@ -1,0 +1,6 @@
+{
+  "name": "SMS Receiver",
+  "description": "24/7 SMS capture, parsing, and webhook forwarding for bKash, Nagad, and Rocket",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
