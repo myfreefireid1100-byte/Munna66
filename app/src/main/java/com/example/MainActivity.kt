@@ -30,10 +30,10 @@ import com.example.data.preferences.AppPreferences
 import com.example.ui.components.AppBottomBar
 import com.example.ui.components.SimulateSmsDialog
 import com.example.ui.navigation.Screen
+import com.example.ui.screens.balancesetup.BalanceSetupScreen
+import com.example.ui.screens.balancesetup.BalanceSetupViewModel
 import com.example.ui.screens.dashboard.DashboardScreen
 import com.example.ui.screens.dashboard.DashboardViewModel
-import com.example.ui.screens.logs.LogsScreen
-import com.example.ui.screens.logs.LogsViewModel
 import com.example.ui.screens.settings.SettingsScreen
 import com.example.ui.screens.settings.SettingsViewModel
 import com.example.ui.screens.transactions.TransactionsScreen
@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
 
     private val dashboardViewModel: DashboardViewModel by viewModels()
     private val transactionsViewModel: TransactionsViewModel by viewModels()
-    private val logsViewModel: LogsViewModel by viewModels()
+    private val balanceSetupViewModel: BalanceSetupViewModel by viewModels()
     private val settingsViewModel: SettingsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,7 +64,7 @@ class MainActivity : ComponentActivity() {
                 MainAppContent(
                     dashboardViewModel = dashboardViewModel,
                     transactionsViewModel = transactionsViewModel,
-                    logsViewModel = logsViewModel,
+                    balanceSetupViewModel = balanceSetupViewModel,
                     settingsViewModel = settingsViewModel
                 )
             }
@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity() {
 fun MainAppContent(
     dashboardViewModel: DashboardViewModel,
     transactionsViewModel: TransactionsViewModel,
-    logsViewModel: LogsViewModel,
+    balanceSetupViewModel: BalanceSetupViewModel,
     settingsViewModel: SettingsViewModel
 ) {
     val windowSizeClass = com.example.ui.responsive.rememberWindowSizeClass()
@@ -145,7 +145,7 @@ fun MainAppContent(
                                 navController = navController,
                                 dashboardViewModel = dashboardViewModel,
                                 transactionsViewModel = transactionsViewModel,
-                                logsViewModel = logsViewModel,
+                                balanceSetupViewModel = balanceSetupViewModel,
                                 settingsViewModel = settingsViewModel
                             )
                         }
@@ -186,7 +186,7 @@ fun MainAppContent(
                     navController = navController,
                     dashboardViewModel = dashboardViewModel,
                     transactionsViewModel = transactionsViewModel,
-                    logsViewModel = logsViewModel,
+                    balanceSetupViewModel = balanceSetupViewModel,
                     settingsViewModel = settingsViewModel
                 )
             }
@@ -205,7 +205,7 @@ private fun AppNavGraph(
     navController: androidx.navigation.NavHostController,
     dashboardViewModel: DashboardViewModel,
     transactionsViewModel: TransactionsViewModel,
-    logsViewModel: LogsViewModel,
+    balanceSetupViewModel: BalanceSetupViewModel,
     settingsViewModel: SettingsViewModel
 ) {
     NavHost(
@@ -230,9 +230,9 @@ private fun AppNavGraph(
             )
         }
 
-        composable(Screen.Logs.route) {
-            LogsScreen(
-                viewModel = logsViewModel
+        composable(Screen.BalanceSetup.route) {
+            BalanceSetupScreen(
+                viewModel = balanceSetupViewModel
             )
         }
 

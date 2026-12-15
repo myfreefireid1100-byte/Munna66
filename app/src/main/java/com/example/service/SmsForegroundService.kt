@@ -118,7 +118,7 @@ class SmsForegroundService : Service() {
 
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("SMS Receiver is Active")
-            .setContentText("24/7 Redundant SMS Listener running (bKash, Nagad, Rocket)")
+            .setContentText("24/7 Redundant SMS Listener running (bKash, Nagad, Rocket, Upay)")
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)

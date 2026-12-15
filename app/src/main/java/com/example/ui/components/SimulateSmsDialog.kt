@@ -82,9 +82,9 @@ fun SimulateSmsDialog(
             "You have received Tk 4,000.00 from 01700112233. Your balance is Tk 9,200.00. Txn ID: RCK987654 at 24/09/2026 15:10"
         ),
         Triple(
-            "bKash Send Money",
-            "bKash",
-            "You have sent Tk 1,200.00 to 01812345678. Fee Tk 5.00. Balance Tk 4,645.50. TrxID BK92837483 at 24/09/2026 14:35"
+            "Upay Cash In",
+            "Upay",
+            "You have received Cash-In of Tk 1,000.00 from 01812345678. Balance: Tk 1,500.00. TrxID: UPY12345 at 15/12/2026 10:30"
         )
     )
 

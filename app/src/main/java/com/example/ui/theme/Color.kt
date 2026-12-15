@@ -49,6 +49,9 @@ val NagadGradient = Brush.linearGradient(
 val RocketGradient = Brush.linearGradient(
     colors = listOf(Color(0xFF8C3494), Color(0xFF6D267A))
 )
+val UpayGradient = Brush.linearGradient(
+    colors = listOf(Color(0xFF0066B3), Color(0xFF004E8C))
+)
 val UnknownGradient = Brush.linearGradient(
     colors = listOf(Color(0xFF6366F1), Color(0xFF4F46E5))
 )

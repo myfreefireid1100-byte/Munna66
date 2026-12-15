@@ -4,6 +4,7 @@ enum class Provider(val displayName: String, val shortCode: String) {
     BKASH("bKash", "BK"),
     NAGAD("Nagad", "NG"),
     ROCKET("Rocket", "RK"),
+    UPAY("Upay", "UP"),
     UNKNOWN("Unknown", "UN")
 }
 
@@ -12,6 +13,10 @@ enum class TransactionType(val displayName: String) {
     SEND_MONEY("Send Money"),
     RECEIVE_MONEY("Receive Money"),
     PAYMENT("Payment"),
+    MOBILE_RECHARGE("Mobile Recharge"),
+    CASH_OUT("Cash Out"),
+    PAY_BILL("Pay Bill"),
+    CASHBACK("Cashback"),
     UDDOKTA_CASH_IN("Uddokta Cash-In"),
     UNKNOWN("Unknown")
 }

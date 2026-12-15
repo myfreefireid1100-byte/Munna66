@@ -140,4 +140,36 @@ object SmsIngestPipeline {
 
         WorkManager.getInstance(context).enqueue(request)
     }
+
+    suspend fun retryTransaction(
+        context: Context,
+        transactionId: Long,
+        syncBaselineBalance: Boolean = false
+    ) {
+        val db = AppDatabase.getInstance(context)
+        val txDao = db.transactionDao()
+        val tx = txDao.getById(transactionId) ?: return
+
+        if (syncBaselineBalance && tx.balanceAfter > 0.0) {
+            val provider = when (tx.provider.lowercase()) {
+                "bkash" -> com.example.domain.model.Provider.BKASH
+                "nagad" -> com.example.domain.model.Provider.NAGAD
+                "rocket" -> com.example.domain.model.Provider.ROCKET
+                "upay" -> com.example.domain.model.Provider.UPAY
+                else -> com.example.domain.model.Provider.UNKNOWN
+            }
+            if (provider != com.example.domain.model.Provider.UNKNOWN) {
+                com.example.data.preferences.AppPreferences(context)
+                    .setLastBalance(provider, tx.balanceAfter)
+            }
+        }
+
+        txDao.updateStatus(
+            id = transactionId,
+            newStatus = TransactionStatus.PENDING_SYNC.name,
+            syncedAt = null,
+            errorMessage = null
+        )
+        triggerForwardWorker(context, transactionId)
+    }
 }

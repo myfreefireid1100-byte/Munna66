@@ -46,8 +46,7 @@ fun TransactionsScreen(
         "bKash",
         "Nagad",
         "Rocket",
-        "Credit",
-        "Debit",
+        "Upay",
         "Approved",
         "Pending",
         "Failed"
@@ -139,8 +138,8 @@ fun TransactionsScreen(
         TransactionDetailDialog(
             transaction = tx,
             onDismiss = { selectedTransaction = null },
-            onRetryWebhook = { id ->
-                viewModel.retryFailedTransaction(id)
+            onRetryWebhook = { id, syncBaseline ->
+                viewModel.retryFailedTransaction(id, syncBaseline)
             }
         )
     }

@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.ReceiptLong
@@ -118,12 +118,12 @@ fun AppNavigationRail(
             Spacer(modifier = Modifier.height(8.dp))
 
             NavigationRailItem(
-                selected = currentRoute == Screen.Logs.route,
-                onClick = { onNavigate(Screen.Logs.route) },
-                icon = { Icon(Icons.AutoMirrored.Filled.List, contentDescription = "Raw Logs", modifier = Modifier.size(24.dp)) },
-                label = { Text("Raw Logs", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
+                selected = currentRoute == Screen.BalanceSetup.route,
+                onClick = { onNavigate(Screen.BalanceSetup.route) },
+                icon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = "Balance Setup", modifier = Modifier.size(24.dp)) },
+                label = { Text("Balance", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                 colors = railColors,
-                modifier = Modifier.testTag("rail_logs")
+                modifier = Modifier.testTag("rail_balance_setup")
             )
 
             Spacer(modifier = Modifier.height(8.dp))

@@ -27,13 +27,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.local.entity.TransactionEntity
-import com.example.domain.model.TransactionDirection
 import com.example.ui.theme.AppColors
 import com.example.ui.theme.BkashGradient
 import com.example.ui.theme.MonospaceTrxStyle
 import com.example.ui.theme.NagadGradient
 import com.example.ui.theme.RocketGradient
 import com.example.ui.theme.UnknownGradient
+import com.example.ui.theme.UpayGradient
 
 @Composable
 fun TransactionRow(
@@ -48,12 +48,11 @@ fun TransactionRow(
         "bkash" -> BkashGradient to "BK"
         "nagad" -> NagadGradient to "NG"
         "rocket" -> RocketGradient to "RK"
+        "upay" -> UpayGradient to "UP"
         else -> UnknownGradient to (transaction.provider.take(2).uppercase().ifBlank { "TX" })
     }
 
-    val isCredit = transaction.direction == TransactionDirection.CREDIT.name
-    val amountPrefix = if (isCredit) "+" else "−"
-    val amountColor = if (isCredit) extended.emerald else MaterialTheme.colorScheme.onSurface
+    val amountColor = MaterialTheme.colorScheme.onSurface
 
     Box(
         modifier = modifier
@@ -124,7 +123,7 @@ fun TransactionRow(
             // Right Column: Amount + Time
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = "$amountPrefix Tk ${formatCurrency(transaction.amount)}",
+                    text = "Tk ${formatCurrency(transaction.amount)}",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = amountColor

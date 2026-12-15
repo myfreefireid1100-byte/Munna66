@@ -127,14 +127,12 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
         ServiceController.setMasterListenerState(getApplication(), enabled)
     }
 
-    fun retryFailedTransaction(id: Long) {
+    fun retryFailedTransaction(id: Long, syncBaselineBalance: Boolean = false) {
         viewModelScope.launch {
-            // Trigger retry
-            com.example.domain.pipeline.SmsIngestPipeline.enqueue(
+            com.example.domain.pipeline.SmsIngestPipeline.retryTransaction(
                 context = getApplication(),
-                sender = "bKash",
-                body = "",
-                sourceLayer = com.example.domain.model.SourceLayer.MANUAL_TEST
+                transactionId = id,
+                syncBaselineBalance = syncBaselineBalance
             )
         }
     }

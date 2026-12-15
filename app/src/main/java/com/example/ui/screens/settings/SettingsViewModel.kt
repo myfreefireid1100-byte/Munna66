@@ -34,7 +34,8 @@ data class SettingsUiState(
     val isStrictBalanceReject: Boolean = true,
     val lastBalBkash: Double? = null,
     val lastBalNagad: Double? = null,
-    val lastBalRocket: Double? = null
+    val lastBalRocket: Double? = null,
+    val lastBalUpay: Double? = null
 )
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
@@ -60,6 +61,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             prefs.lastBalBkash,
             prefs.lastBalNagad,
             prefs.lastBalRocket,
+            prefs.lastBalUpay,
             _isBatteryOptimized,
             _isTesting,
             _testResult
@@ -77,9 +79,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             lastBalBkash = args[8] as Double?,
             lastBalNagad = args[9] as Double?,
             lastBalRocket = args[10] as Double?,
-            isBatteryOptimized = args[11] as Boolean,
-            isTestingConnection = args[12] as Boolean,
-            connectionTestResult = args[13] as String?
+            lastBalUpay = args[11] as Double?,
+            isBatteryOptimized = args[12] as Boolean,
+            isTestingConnection = args[13] as Boolean,
+            connectionTestResult = args[14] as String?
         )
     }.stateIn(
         scope = viewModelScope,

@@ -127,7 +127,7 @@ fun DashboardScreen(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "24/7 Redundant Capture · bKash, Nagad, Rocket",
+                        text = "24/7 Redundant Capture · bKash, Nagad, Rocket, Upay",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -434,8 +434,8 @@ fun DashboardScreen(
         TransactionDetailDialog(
             transaction = tx,
             onDismiss = { selectedTransaction = null },
-            onRetryWebhook = { id ->
-                viewModel.retryFailedTransaction(id)
+            onRetryWebhook = { id, syncBaseline ->
+                viewModel.retryFailedTransaction(id, syncBaseline)
             }
         )
     }

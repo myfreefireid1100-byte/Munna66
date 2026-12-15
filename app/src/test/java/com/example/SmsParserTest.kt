@@ -187,4 +187,151 @@ class SmsParserTest {
         assertEquals(TransactionType.UNKNOWN, result.subType)
         assertEquals(1500.00, result.amount, 0.001)
     }
+
+    @Test
+    fun `test bKash mobile recharge and balance continuity`() {
+        val sms = "Mobile Recharge of Tk 50.00 to 01712345678 successful. Fee Tk 0.00. Balance Tk 450.00. TrxID RCH12345 at 15/12/2026 10:30."
+        val parsed = SmsParser.parse("bKash", sms)
+
+        assertEquals(Provider.BKASH, parsed.provider)
+        assertEquals(TransactionType.MOBILE_RECHARGE, parsed.subType)
+        assertEquals(TransactionDirection.DEBIT, parsed.direction)
+        assertEquals(50.00, parsed.amount, 0.001)
+        assertEquals(450.00, parsed.balanceAfter, 0.001)
+        assertEquals("RCH12345", parsed.trxId)
+
+        val check = com.example.domain.security.BalanceSecurityVerifier.verify(
+            parsed = parsed,
+            previousBalance = 500.00,
+            isCheckEnabled = true
+        )
+        assertEquals(com.example.domain.security.BalanceCheckResult.Valid, check)
+    }
+
+    @Test
+    fun `test bKash received mobile recharge request is parsed as DEBIT`() {
+        val sms = "Received Mobile Recharge request of Tk 100.00 for 01712345678. Balance Tk 400.00. TrxID RCH9988 at 15/12/2026 10:35."
+        val parsed = SmsParser.parse("bKash", sms)
+
+        assertEquals(Provider.BKASH, parsed.provider)
+        assertEquals(TransactionType.MOBILE_RECHARGE, parsed.subType)
+        assertEquals(TransactionDirection.DEBIT, parsed.direction)
+        assertEquals(100.00, parsed.amount, 0.001)
+        assertEquals(400.00, parsed.balanceAfter, 0.001)
+    }
+
+    @Test
+    fun `test bKash cash out with fee and balance continuity`() {
+        val sms = "Cash Out Tk 1,000.00 to 01812345678 successful. Fee Tk 18.50. Balance Tk 3,981.50. TrxID CSH12345 at 15/12/2026 11:00."
+        val parsed = SmsParser.parse("bKash", sms)
+
+        assertEquals(Provider.BKASH, parsed.provider)
+        assertEquals(TransactionType.CASH_OUT, parsed.subType)
+        assertEquals(TransactionDirection.DEBIT, parsed.direction)
+        assertEquals(1000.00, parsed.amount, 0.001)
+        assertEquals(18.50, parsed.fee, 0.001)
+        assertEquals(3981.50, parsed.balanceAfter, 0.001)
+
+        val check = com.example.domain.security.BalanceSecurityVerifier.verify(
+            parsed = parsed,
+            previousBalance = 5000.00,
+            isCheckEnabled = true
+        )
+        assertEquals(com.example.domain.security.BalanceCheckResult.Valid, check)
+    }
+
+    @Test
+    fun `test bKash cashback is parsed as CREDIT`() {
+        val sms = "You have received Cashback of Tk 10.00. Balance Tk 510.00. TrxID CB123 at 15/12/2026 12:05."
+        val parsed = SmsParser.parse("bKash", sms)
+
+        assertEquals(Provider.BKASH, parsed.provider)
+        assertEquals(TransactionType.CASHBACK, parsed.subType)
+        assertEquals(TransactionDirection.CREDIT, parsed.direction)
+        assertEquals(10.00, parsed.amount, 0.001)
+        assertEquals(510.00, parsed.balanceAfter, 0.001)
+    }
+
+    @Test
+    fun `test nagad mobile recharge and cash out`() {
+        val rechargeSms = "Mobile Recharge of Tk 50.00 to 01712345678 is successful. Fee: Tk 0.00, Your A/C Balance: Tk 450.00. TxnID: NGD12345 Date: 15-DEC-26 10:30 AM."
+        val recharge = SmsParser.parse("Nagad", rechargeSms)
+        assertEquals(Provider.NAGAD, recharge.provider)
+        assertEquals(TransactionType.MOBILE_RECHARGE, recharge.subType)
+        assertEquals(TransactionDirection.DEBIT, recharge.direction)
+        assertEquals(450.00, recharge.balanceAfter, 0.001)
+
+        val cashOutSms = "Cash-Out to A/C: ***899 Tk 1,000.00 Fee: Tk 12.50, Your A/C Balance: Tk 2,000.00. TxnID: 5387510759 Date: 15-DEC-26 10:30 am."
+        val cashOut = SmsParser.parse("Nagad", cashOutSms)
+        assertEquals(Provider.NAGAD, cashOut.provider)
+        assertEquals(TransactionType.CASH_OUT, cashOut.subType)
+        assertEquals(TransactionDirection.DEBIT, cashOut.direction)
+        assertEquals(1000.00, cashOut.amount, 0.001)
+        assertEquals(12.50, cashOut.fee, 0.001)
+        assertEquals(2000.00, cashOut.balanceAfter, 0.001)
+    }
+
+    @Test
+    fun `test rocket top-up and cash out`() {
+        val topUpSms = "Top-up Tk 50.00 to 01712345678. Your balance is Tk 450.00. Txn ID: RCK12345 at 15/12/2026 10:30."
+        val topUp = SmsParser.parse("16216", topUpSms)
+        assertEquals(Provider.ROCKET, topUp.provider)
+        assertEquals(TransactionType.MOBILE_RECHARGE, topUp.subType)
+        assertEquals(TransactionDirection.DEBIT, topUp.direction)
+        assertEquals(50.00, topUp.amount, 0.001)
+        assertEquals(450.00, topUp.balanceAfter, 0.001)
+
+        val cashOutSms = "Cash-Out Tk 1,000.00 to 01812345678. Fee Tk 18.00. Your balance is Tk 2,000.00. Txn ID: RCK555 at 15/12/2026 11:00."
+        val cashOut = SmsParser.parse("Rocket", cashOutSms)
+        assertEquals(Provider.ROCKET, cashOut.provider)
+        assertEquals(TransactionType.CASH_OUT, cashOut.subType)
+        assertEquals(TransactionDirection.DEBIT, cashOut.direction)
+        assertEquals(18.00, cashOut.fee, 0.001)
+        assertEquals(2000.00, cashOut.balanceAfter, 0.001)
+    }
+
+    @Test
+    fun `test fallback treats unknown recharge wording as DEBIT`() {
+        val sms = "Airtel recharge Tk 49 succeeded. Balance Tk 451.00."
+        val parsed = SmsParser.parse("bKash", sms)
+        assertEquals(Provider.BKASH, parsed.provider)
+        assertEquals(TransactionDirection.DEBIT, parsed.direction)
+        assertEquals(49.00, parsed.amount, 0.001)
+        assertEquals(451.00, parsed.balanceAfter, 0.001)
+    }
+
+    @Test
+    fun `test upay cash in, receive money, mobile recharge and cash out`() {
+        val cashInSms = "You have received Cash-In of Tk 1,000.00 from 01812345678. Balance: Tk 1,500.00. TrxID: UPY12345 at 15/12/2026 10:30."
+        val cashIn = SmsParser.parse("Upay", cashInSms)
+        assertEquals(Provider.UPAY, cashIn.provider)
+        assertEquals(TransactionType.CASH_IN, cashIn.subType)
+        assertEquals(TransactionDirection.CREDIT, cashIn.direction)
+        assertEquals(1000.00, cashIn.amount, 0.001)
+        assertEquals(1500.00, cashIn.balanceAfter, 0.001)
+        assertEquals("UPY12345", cashIn.trxId)
+
+        val rechargeSms = "Mobile Recharge of Tk 50.00 to 01712345678 successful. Fee: Tk 0.00. Balance: Tk 1,450.00. TrxID: UPY56789 at 15/12/2026 10:40."
+        val recharge = SmsParser.parse("16268", rechargeSms)
+        assertEquals(Provider.UPAY, recharge.provider)
+        assertEquals(TransactionType.MOBILE_RECHARGE, recharge.subType)
+        assertEquals(TransactionDirection.DEBIT, recharge.direction)
+        assertEquals(50.00, recharge.amount, 0.001)
+        assertEquals(1450.00, recharge.balanceAfter, 0.001)
+
+        val check = com.example.domain.security.BalanceSecurityVerifier.verify(
+            parsed = recharge,
+            previousBalance = 1500.00,
+            isCheckEnabled = true
+        )
+        assertEquals(com.example.domain.security.BalanceCheckResult.Valid, check)
+
+        val cashOutSms = "Cash-Out of Tk 500.00 to 01812345678. Fee: Tk 7.00. Balance: Tk 943.00. TrxID: UPY99999 at 15/12/2026 11:00."
+        val cashOut = SmsParser.parse("Upay", cashOutSms)
+        assertEquals(Provider.UPAY, cashOut.provider)
+        assertEquals(TransactionType.CASH_OUT, cashOut.subType)
+        assertEquals(TransactionDirection.DEBIT, cashOut.direction)
+        assertEquals(7.00, cashOut.fee, 0.001)
+        assertEquals(943.00, cashOut.balanceAfter, 0.001)
+    }
 }

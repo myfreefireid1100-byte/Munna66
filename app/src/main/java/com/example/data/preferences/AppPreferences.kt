@@ -31,6 +31,7 @@ class AppPreferences(private val context: Context) {
         val KEY_LAST_BAL_BKASH = stringPreferencesKey("key_last_bal_bkash")
         val KEY_LAST_BAL_NAGAD = stringPreferencesKey("key_last_bal_nagad")
         val KEY_LAST_BAL_ROCKET = stringPreferencesKey("key_last_bal_rocket")
+        val KEY_LAST_BAL_UPAY = stringPreferencesKey("key_last_bal_upay")
         val KEY_OEM_AUTOSTART_CONFIRMED = booleanPreferencesKey("key_oem_autostart_confirmed")
     }
 
@@ -56,6 +57,10 @@ class AppPreferences(private val context: Context) {
 
     val lastBalRocket: Flow<Double?> = context.dataStore.data.map { prefs ->
         prefs[KEY_LAST_BAL_ROCKET]?.toDoubleOrNull()
+    }
+
+    val lastBalUpay: Flow<Double?> = context.dataStore.data.map { prefs ->
+        prefs[KEY_LAST_BAL_UPAY]?.toDoubleOrNull()
     }
 
     val isListenerActive: Flow<Boolean> = context.dataStore.data.map { prefs ->
@@ -193,6 +198,7 @@ class AppPreferences(private val context: Context) {
             com.example.domain.model.Provider.BKASH -> KEY_LAST_BAL_BKASH
             com.example.domain.model.Provider.NAGAD -> KEY_LAST_BAL_NAGAD
             com.example.domain.model.Provider.ROCKET -> KEY_LAST_BAL_ROCKET
+            com.example.domain.model.Provider.UPAY -> KEY_LAST_BAL_UPAY
             else -> null
         } ?: return null
         return context.dataStore.data.first()[key]?.toDoubleOrNull()
@@ -203,6 +209,7 @@ class AppPreferences(private val context: Context) {
             com.example.domain.model.Provider.BKASH -> KEY_LAST_BAL_BKASH
             com.example.domain.model.Provider.NAGAD -> KEY_LAST_BAL_NAGAD
             com.example.domain.model.Provider.ROCKET -> KEY_LAST_BAL_ROCKET
+            com.example.domain.model.Provider.UPAY -> KEY_LAST_BAL_UPAY
             else -> null
         } ?: return
         context.dataStore.edit { prefs ->
@@ -215,6 +222,7 @@ class AppPreferences(private val context: Context) {
             com.example.domain.model.Provider.BKASH -> KEY_LAST_BAL_BKASH
             com.example.domain.model.Provider.NAGAD -> KEY_LAST_BAL_NAGAD
             com.example.domain.model.Provider.ROCKET -> KEY_LAST_BAL_ROCKET
+            com.example.domain.model.Provider.UPAY -> KEY_LAST_BAL_UPAY
             else -> null
         } ?: return
         context.dataStore.edit { prefs ->
@@ -227,6 +235,7 @@ class AppPreferences(private val context: Context) {
             prefs.remove(KEY_LAST_BAL_BKASH)
             prefs.remove(KEY_LAST_BAL_NAGAD)
             prefs.remove(KEY_LAST_BAL_ROCKET)
+            prefs.remove(KEY_LAST_BAL_UPAY)
         }
     }
 }

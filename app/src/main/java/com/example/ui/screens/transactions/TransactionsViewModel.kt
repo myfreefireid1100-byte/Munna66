@@ -41,8 +41,7 @@ class TransactionsViewModel(application: Application) : AndroidViewModel(applica
                 "bKash" -> tx.provider.equals("bKash", ignoreCase = true)
                 "Nagad" -> tx.provider.equals("Nagad", ignoreCase = true)
                 "Rocket" -> tx.provider.equals("Rocket", ignoreCase = true)
-                "Credit" -> tx.direction == "CREDIT"
-                "Debit" -> tx.direction == "DEBIT"
+                "Upay" -> tx.provider.equals("Upay", ignoreCase = true)
                 "Approved" -> tx.status == "APPROVED"
                 "Pending" -> tx.status == "PENDING_APPROVAL" || tx.status == "PENDING_SYNC"
                 "Failed" -> tx.status == "FAILED"
@@ -83,10 +82,13 @@ class TransactionsViewModel(application: Application) : AndroidViewModel(applica
         _selectedFilter.value = filter
     }
 
-    fun retryFailedTransaction(id: Long) {
+    fun retryFailedTransaction(id: Long, syncBaselineBalance: Boolean = false) {
         viewModelScope.launch {
-            val tx = txDao.getById(id) ?: return@launch
-            txDao.updateStatus(id, "PENDING_SYNC", null, null)
+            com.example.domain.pipeline.SmsIngestPipeline.retryTransaction(
+                context = getApplication(),
+                transactionId = id,
+                syncBaselineBalance = syncBaselineBalance
+            )
         }
     }
 }

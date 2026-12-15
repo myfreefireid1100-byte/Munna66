@@ -148,16 +148,6 @@ fun SettingsScreen(
                     }
                 }
 
-                SettingsDivider()
-
-                SettingsToggleRow(
-                    title = "Forward DEBIT Transactions",
-                    description = "When off, only CREDIT transactions (Cash In / Receive Money) are dispatched to webhook.",
-                    checked = uiState.forwardDebits,
-                    onCheckedChange = { viewModel.toggleForwardDebits(it) },
-                    testTag = "toggle_forward_debits"
-                )
-
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Button(
@@ -359,9 +349,10 @@ fun SettingsScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "bKash: ${uiState.lastBalBkash?.let { "৳$it" } ?: "Not calibrated yet"}  ·  " +
-                               "Nagad: ${uiState.lastBalNagad?.let { "৳$it" } ?: "Not calibrated yet"}  ·  " +
-                               "Rocket: ${uiState.lastBalRocket?.let { "৳$it" } ?: "Not calibrated yet"}",
+                        text = "bKash: ${uiState.lastBalBkash?.let { "৳$it" } ?: "Not set"}  ·  " +
+                               "Nagad: ${uiState.lastBalNagad?.let { "৳$it" } ?: "Not set"}\n" +
+                               "Rocket: ${uiState.lastBalRocket?.let { "৳$it" } ?: "Not set"}  ·  " +
+                               "Upay: ${uiState.lastBalUpay?.let { "৳$it" } ?: "Not set"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

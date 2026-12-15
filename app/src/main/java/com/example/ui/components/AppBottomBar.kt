@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.ReceiptLong
@@ -91,13 +91,13 @@ fun AppBottomBar(
                 // Placeholder space for center raised FAB
                 Spacer(modifier = Modifier.size(56.dp))
 
-                // Right 2 items: Logs, Settings
+                // Right 2 items: Balance Setup, Settings
                 BottomNavItem(
-                    label = "Raw Logs",
-                    icon = Icons.AutoMirrored.Filled.List,
-                    isSelected = currentRoute == Screen.Logs.route,
-                    onClick = { onNavigate(Screen.Logs.route) },
-                    testTag = "nav_logs"
+                    label = "Balance",
+                    icon = Icons.Default.AccountBalanceWallet,
+                    isSelected = currentRoute == Screen.BalanceSetup.route,
+                    onClick = { onNavigate(Screen.BalanceSetup.route) },
+                    testTag = "nav_balance_setup"
                 )
 
                 BottomNavItem(

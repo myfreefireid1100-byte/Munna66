@@ -61,13 +61,14 @@ import com.example.ui.theme.MonospaceTrxStyle
 import com.example.ui.theme.NagadGradient
 import com.example.ui.theme.RocketGradient
 import com.example.ui.theme.UnknownGradient
+import com.example.ui.theme.UpayGradient
 import kotlinx.coroutines.launch
 
 @Composable
 fun TransactionDetailDialog(
     transaction: TransactionEntity,
     onDismiss: () -> Unit,
-    onRetryWebhook: (Long) -> Unit
+    onRetryWebhook: (Long, Boolean) -> Unit
 ) {
     val context = LocalContext.current
     val extended = AppColors.extended
@@ -81,6 +82,7 @@ fun TransactionDetailDialog(
         "bkash" -> BkashGradient to "BK"
         "nagad" -> NagadGradient to "NG"
         "rocket" -> RocketGradient to "RK"
+        "upay" -> UpayGradient to "UP"
         else -> UnknownGradient to (transaction.provider.take(2).uppercase().ifBlank { "TX" })
     }
 
@@ -155,7 +157,7 @@ fun TransactionDetailDialog(
                     ) {
                         Column {
                             Text(
-                                text = transaction.direction,
+                                text = transaction.subType.replace("_", " "),
                                 style = EyebrowStyle,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -163,7 +165,7 @@ fun TransactionDetailDialog(
                             Text(
                                 text = "Tk ${formatCurrency(transaction.amount)}",
                                 style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
-                                color = if (transaction.direction == "CREDIT") extended.emerald else MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
 
@@ -340,18 +342,21 @@ fun TransactionDetailDialog(
                     }
 
                     if (transaction.status == TransactionStatus.FAILED.name) {
+                        val isBalanceMismatch = transaction.errorMessage?.contains("CK Balance", ignoreCase = true) == true
                         Button(
                             onClick = {
-                                onRetryWebhook(transaction.id)
+                                onRetryWebhook(transaction.id, isBalanceMismatch)
                                 onDismiss()
                             },
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag(if (isBalanceMismatch) "btn_sync_balance_retry" else "btn_retry_sync")
                         ) {
                             Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Retry Sync")
+                            Text(if (isBalanceMismatch) "Sync Bal & Retry" else "Retry Sync")
                         }
                     }
                 }
